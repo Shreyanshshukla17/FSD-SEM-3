@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf8f2">
+<title>RECipe Box | Global Kitchen</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">R</span><span>RECipe <b>Box</b></span></a>
+  <nav><a href="#recipes">My recipes</a><a href="#global">Global Kitchen</a><a href="#about">About</a></nav>
+  <div class="top-actions"><button class="outline small" id="accountBtn">Sign in</button><button class="primary small" id="addBtn">＋ Add recipe</button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">YOUR KITCHEN, OPEN TO THE WORLD</span>
+    <h1>Good food.<br><em>Shared stories.</em></h1>
+    <p>Discover the dishes people love at home, and share the flavours that feel like yours.</p>
+    <a class="primary link-button" href="#global">Explore Global Kitchen <span>→</span></a>
+  </div>
+  <div class="hero-art"><div class="art-circle"></div><div class="food-card"><div class="food-emoji">🌍</div><span>Cook across cultures</span><b>One table.<br>Many traditions.</b></div><div class="floating-note">✦ &nbsp; Recipes with a story</div></div>
+</section>
+<section class="stats">
+  <div><strong id="recipeCount">0</strong><span>Recipes saved</span></div><div><strong id="favoriteCount">0</strong><span>Favourites</span></div><div><strong id="communityCount">0</strong><span>Global recipes</span></div>
+</section>
+
+<section id="global" class="global-section">
+  <div class="section-heading"><div><span class="eyebrow">GLOBAL KITCHEN · CONNECT THROUGH FOOD</span><h2>Explore the world <em>through food</em></h2></div><button class="primary small" id="shareBtn">＋ Share your recipe</button></div>
+  <p class="section-intro">Meet home cooks, discover regional favourites and bring new traditions to your own table.</p>
+
+  <div class="explorer-head"><div><h3>International cuisine explorer</h3><p>Choose a country to explore its dishes and food stories.</p></div><button class="text-btn" id="clearCountryBtn" hidden>Show all countries ×</button></div>
+  <div id="countryGrid" class="country-grid"></div>
+  <div class="community-highlights">
+    <section class="discover-panel"><span class="eyebrow">A LITTLE INSPIRATION</span><h3>Discover something new</h3><div id="discoverContent"></div></section>
+    <section class="cuisine-panel"><span class="eyebrow">AROUND THE TABLE</span><h3>Popular cuisines</h3><div id="cuisineChips" class="chip-list"></div><h4>Recipes from every continent</h4><div id="continentChips" class="chip-list"></div></section>
+  </div>
+  <section id="recommendationSection" class="recommendations" hidden><div class="subsection-title"><div><span class="eyebrow">PICKED FOR YOU</span><h3>From your saved tastes</h3></div><span id="recommendationNote" class="muted"></span></div><div id="recommendationGrid" class="community-grid compact-grid"></div></section>
+
+  <div class="subsection-title feed-title"><div><span class="eyebrow">THE COMMUNITY TABLE</span><h3>Recipes shared around the world</h3></div><button class="outline" id="savedBtn">♡ Saved recipes</button></div>
+  <div class="toolbar community-toolbar"><label class="search">⌕ <input id="communitySearch" placeholder="Search dish, ingredients, country or cuisine..."></label>
+    <select id="countryFilter"><option value="">All countries</option></select>
+    <select id="cuisineFilter"><option value="">All cuisines</option></select>
+    <select id="sortFilter" aria-label="Sort recipes"><option value="recent">Recently shared</option><option value="trending">Trending</option></select>
+  </div>
+  <div id="communityGrid" class="community-grid"></div>
+  <p id="communityEmpty" class="empty" hidden>No community recipes match those filters yet.</p>
+</section>
+
+<section id="recipes" class="recipes-section">
+  <div class="section-heading"><div><span class="eyebrow">YOUR PERSONAL COLLECTION</span><h2>Find your next <em>favourite</em></h2></div><button class="outline" id="favoritesBtn">♡ Favourites</button></div>
+  <div class="toolbar"><label class="search">⌕ <input id="searchInput" placeholder="Search your recipes or ingredients..."></label>
+    <select id="categoryFilter"><option>All</option><option>Vegetarian</option><option>Breakfast</option><option>Main Course</option><option>Dessert</option><option>Other</option></select>
+  </div>
+  <div id="recipeGrid" class="recipe-grid"></div>
+  <p id="emptyState" class="empty" hidden>No recipes found. Try another search or add a recipe.</p>
+</section>
+<section id="about" class="about"><span class="eyebrow">MADE FOR HOME COOKS, EVERYWHERE</span><h2>Every recipe has a story.</h2><p>Keep personal favourites close, and discover traditions shared by cooks around the world. Community recipes, profiles and saved dishes live in your local SQLite database.</p></section>
+</main>
+<footer>RECipe Box <span>Made for everyday cooking · Global Kitchen</span></footer>
+
+<dialog id="recipeDialog">
+<form id="recipeForm" method="dialog">
+  <div class="modal-head"><div><span class="eyebrow">YOUR KITCHEN NOTEBOOK</span><h2 id="modalTitle">Add a recipe</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+  <input type="hidden" id="recipeId">
+  <div class="form-grid">
+    <label class="wide">Recipe name *<input id="title" required maxlength="120" placeholder="e.g. Creamy mushroom pasta"></label>
+    <label class="wide">Short description<textarea id="description" rows="2" placeholder="What makes this dish special?"></textarea></label>
+    <label>Category<select id="category"><option>Vegetarian</option><option>Breakfast</option><option>Main Course</option><option>Dessert</option><option>Other</option></select></label>
+    <label>Servings<input id="servings" type="number" min="1" value="2"></label>
+    <label>Prep time (min)<input id="prepTime" type="number" min="0" value="10"></label>
+    <label>Cook time (min)<input id="cookTime" type="number" min="0" value="15"></label>
+    <label class="wide">Ingredients * <textarea id="ingredients" required rows="4" placeholder="One ingredient per line"></textarea></label>
+    <label class="wide">Instructions * <textarea id="instructions" required rows="4" placeholder="One step per line"></textarea></label>
+  </div>
+  <p id="formError" class="error"></p><div class="modal-actions"><button type="button" class="outline" id="cancelBtn">Cancel</button><button class="primary" type="submit">Save recipe</button></div>
+</form>
+</dialog>
+
+<dialog id="shareDialog">
+<form id="shareForm">
+  <div class="modal-head"><div><span class="eyebrow">FROM YOUR KITCHEN TO THE WORLD</span><h2 id="shareModalTitle">Share your recipe</h2></div><button type="button" class="close" data-close="shareDialog">×</button></div>
+  <input type="hidden" id="communityRecipeId">
+  <div class="form-grid">
+    <label class="wide">Recipe title *<input id="shareTitle" maxlength="120" required placeholder="A dish your family loves"></label>
+    <label class="wide">Short description<textarea id="shareDescription" maxlength="500" rows="2" placeholder="What makes it special?"></textarea></label>
+    <label>Country of origin *<select id="shareCountry" required></select></label>
+    <label>Cuisine *<input id="shareCuisine" maxlength="100" required placeholder="e.g. Punjabi"></label>
+    <label>Category<select id="shareCategory"><option>Main Course</option><option>Vegetarian</option><option>Breakfast</option><option>Dessert</option><option>Soup</option><option>Other</option></select></label>
+    <label>Servings<input id="shareServings" type="number" min="1" max="100" value="4"></label>
+    <label>Prep time (min)<input id="sharePrepTime" type="number" min="0" value="15"></label>
+    <label>Cook time (min)<input id="shareCookTime" type="number" min="0" value="30"></label>
+    <label class="wide">Ingredients *<textarea id="shareIngredients" rows="4" required placeholder="One ingredient per line"></textarea></label>
+    <label class="wide">Cooking instructions *<textarea id="shareInstructions" rows="4" required placeholder="One step per line"></textarea></label>
+    <label class="wide">Cultural story or background<textarea id="shareStory" maxlength="1200" rows="3" placeholder="Share the memory, region or tradition behind this dish."></textarea></label>
+    <label class="wide">Recipe photo (optional)<input id="shareImage" type="file" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG or WebP, up to 2 MB.</small></label>
+  </div>
+  <p id="shareError" class="error"></p><div class="modal-actions"><button type="button" class="outline" data-close="shareDialog">Cancel</button><button class="primary" type="submit">Publish recipe</button></div>
+</form>
+</dialog>
+
+<dialog id="accountDialog"><div id="accountContent"></div></dialog>
+<dialog id="profileDialog"><div id="profileContent"></div></dialog>
+<dialog id="detailDialog"><div id="detailContent"></div></dialog>
+<dialog id="communityDetailDialog"><div id="communityDetailContent"></div></dialog>
+<script src="/app.js"></script>
+</body></html>
